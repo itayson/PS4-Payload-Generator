@@ -1,50 +1,33 @@
-<p align="center">
-  <img src="assets/file_000000003724820e8f20792443e9ac67.png" alt="Tayson PS4 Payload Generator" width="100%">
-</p>
+# TaySon PS4 Payload Generator
 
-<h1 align="center">Tayson PS4 Payload Generator</h1>
+Aplicativo Android que gera um payload ELF a partir de um link de PKG e o
+envia para o PS4, para instalação remota via GoldHEN.
 
-<p align="center">
-  Aplicativo Android para preparar e enviar payloads ao PS4 com suporte a múltiplos provedores.
-</p>
+## Como funciona
 
-## Versão estável
+1. Você cola o link do PKG no aplicativo
+2. O app valida o link e identifica o pacote (Content ID, título, tamanho)
+3. O app gera o ELF a partir do template embutido
+4. O ELF é enviado ao PS4 pelo BinLoader do GoldHEN (porta 9090)
+5. O PS4 baixa e instala o pacote
 
-**3.4.3**
+O GoldHEN não vem embutido: é preciso ter o GoldHEN carregado no console,
+com o BinLoader ativo, e o celular e o PS4 na mesma rede local.
 
-Principais recursos:
+## Estado do projeto
 
-- validação de PKG;
-- geração e envio de payload;
-- metadados e artwork;
-- histórico local;
-- suporte a Mocha, VikingFile, FileKeeper, Rootz e AkiraBox;
-- integração com Worker complementar.
+- **3.4.3** é a linha estável de referência
+- Correções da **3.4.4** (histórico e identificação de pacotes) já estão na
+  branch principal, aguardando teste em aparelho antes de virar release
+- Linhas experimentais (transporte, diagnósticos, compatibilidade GoldHEN)
+  vivem em pull requests separados e não são releases
 
-## Download
+## Aviso
 
-Use somente a release estável mais recente publicada neste repositório.
-
-## Privacidade
-
-O projeto evita expor ou documentar publicamente detalhes operacionais que possam incluir:
-
-- URLs temporárias;
-- tokens;
-- cookies;
-- endereços IP;
-- rotas internas;
-- nomes de bindings;
-- detalhes de infraestrutura.
-
-Esses dados não devem ser incluídos em issues, screenshots ou logs públicos.
-
-## Uso responsável
-
-Destinado a desenvolvimento, homebrew, testes e gerenciamento de conteúdo que o usuário tenha autorização para utilizar.
-
-O projeto não distribui jogos, licenças, chaves ou conteúdo protegido.
+Projeto pessoal de homebrew. Use por sua conta e risco, apenas com arquivos
+que você tem o direito de instalar no seu console. Confira sempre a
+compatibilidade com o seu firmware.
 
 ## Licença
 
-MIT. Consulte [LICENSE](LICENSE).
+MIT
